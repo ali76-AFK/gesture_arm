@@ -170,3 +170,40 @@ How it works (`src/gesture_arm_sim/scripts/pick_place.py`, `dashboard/place.js`)
 Measured in simulation, 31 Oct - 1 Nov 2026: seven placements, measured by the detector at the next look, landed within 5 mm of the goal (largest: 3 mm in x and 4 mm in y) and rested flat (detected top z 0.250 on the table, 0.300 red on green, 0.310 red on blue, 0.310 blue on red). Refusals happened before any grasp: a goal 10 mm from the blue cylinder, and the four goals tested at x = 0.815 or beyond (IK fails at the 0.40 m transit height). A stop gesture aborted a run twice.
 
 Known limits: the held object stays in the gripper if a run is aborted mid-carry; the transit height is fixed at 0.40 m, which limits the reachable goals; the 10 mm / 5 mm margins are not tuned; the goal checks are duplicated in `scripts/place_probe.py`.
+
+
+
+cd ~/gesture-arm && docker ps -q --filter ancestor=gesture-arm/sim:dev | xargs -r docker stop; ./scripts/run.sh sim
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'bash /ws/diag/clock_gate.sh'
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 run gesture_arm_sim arm_control.py --ros-args -p use_sim_time:=true'
+
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 run gesture_arm_sim object_detector.py --ros-args -p use_sim_time:=true'
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 run gesture_arm_sim pick_place.py --ros-args -p use_sim_time:=true'
+
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 launch rosbridge_server rosbridge_websocket_launch.xml'
+
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 run gesture_arm_sim gesture_interpreter.py'
+
+
+cd ~/gesture-arm/dashboard && python3 -m http.server 8080 --bind 127.0.0.1
+
+
+cd ~/gesture-arm && ./scripts/gesture.sh live --ros localhost:9090 --no-preview
+
+cd ~/gesture-arm && ./scripts/run.sh exec 'ros2 run gesture_arm_sim goto_point.py --ros-args -p use_sim_time:=true'
+
+
+
+
+
+
+
+
+
+
