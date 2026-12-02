@@ -1,7 +1,7 @@
 # gesture_arm
 
 Simulated UR5e arm with a two-finger gripper, driven by ROS 2 Jazzy, Gazebo Harmonic and MoveIt 2, all inside Docker.
-The goal is to control the arm with hand gestures seen by a laptop webcam. The gesture side is not built yet (see Status).
+The goal is to control the arm with hand gestures seen by a laptop webcam.
 
 <p align="center">
   <img src="./project-1.png" alt="" width="900">
