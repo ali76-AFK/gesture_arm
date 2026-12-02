@@ -23,7 +23,6 @@ One machine only: Ubuntu 24.04, Docker 29.9.1 with Compose v5, Intel Arc integra
 | Gesture recognition: per-hand classifiers on MediaPipe landmarks (`gesture/`) | works in a live printed test, one person, one session |
 | Gesture-to-command interpreter (`gesture_interpreter.py`) | gestures drive open, close, home and stop on the simulated arm; stop mid-move, busy and stale-event rules tested with injected events (`scripts/gesture_chain_test.py`); a gesture-started pick (object selected by topic, then left thumbs up) and a gesture stop during a pick were each run once live |
 | Dashboard (`dashboard/index.html`) | works live, one person, one session: mouse and right-hand control both selected and confirmed picks, STOP and abort worked. The cursor follows the palm centre through a One Euro filter. Objects are selected by a 1 s dwell or a pinch click (see Known limits) |
-| Learned object detector (YOLO) | not started. Pretrained COCO YOLO did not detect the objects |
 | rosbridge/roslibpy test (`scripts/probe_bridge.py`) | passes in both directions |
 
 ## Setup
